@@ -34,7 +34,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: _added after submission_
+- Solution URL: [Frontend Mentor solution](https://www.frontendmentor.io/solutions/testimonials-grid-with-css-grid-auto-placement-and-sass-theme-map-jRoMPWO7U4)
 - Repository URL: [github.com/Avi-E-Koenig/testimonials-grid-section](https://github.com/Avi-E-Koenig/testimonials-grid-section)
 - Live Site URL: [avi-e-koenig.github.io/testimonials-grid-section](https://avi-e-koenig.github.io/testimonials-grid-section/)
 
