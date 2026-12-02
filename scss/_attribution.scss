@@ -1,6 +1,7 @@
 @use "tokens" as *;
 
 .attribution {
+  align-self: end;
   padding: $space-200;
   font-size: $fs-small;
   text-align: center;

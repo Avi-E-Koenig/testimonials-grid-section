@@ -19,13 +19,19 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 1fr auto;
   font-family: $font;
   font-size: $fs-body;
   font-weight: 500;
   line-height: 1.4;
   color: $grey-500;
   background-color: $page-bg;
+}
+
+// main and the footer share one cell, so the footer does not push the centered
+// grid up. The bottom padding of main keeps the footer clear of the cards.
+main,
+.attribution {
+  grid-area: 1 / 1;
 }
 
 .visually-hidden {
