@@ -1,0 +1,46 @@
+@use "tokens" as *;
+
+.testimonials {
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  grid-template-columns: minmax(0, 40.4375rem); // 647px
+  padding: 4.5rem clamp(1rem, 9.3vw, 2.1875rem); // 35px from 375px up
+
+  @media (min-width: $bp-tablet) {
+    padding-block: 5.1875rem; // 83px
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: minmax(0, 69.625rem); // 1114px
+  }
+}
+
+.testimonials__grid {
+  display: grid;
+  gap: $space-400;
+
+  @media (min-width: $bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: $space-300;
+  }
+}
+
+// Only Kira needs explicit placement on desktop; the rest auto-place in HTML order.
+.card--daniel,
+.card--patrick,
+.card--kira {
+  @media (min-width: $bp-tablet) {
+    grid-column: span 2;
+  }
+}
+
+.card--kira {
+  @media (min-width: $bp-desktop) {
+    grid-area: 1 / 4 / span 2;
+  }
+}

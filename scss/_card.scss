@@ -1,0 +1,100 @@
+@use "sass:map";
+@use "tokens" as *;
+
+// "muted" colors the role and the body text.
+$themes: (
+  "daniel": (
+    bg: $purple-500,
+    name: $white,
+    title: $white,
+    muted: $purple-50,
+    ring: $purple-quote,
+  ),
+  "jonathan": (
+    bg: $grey-500,
+    name: $white,
+    title: $white,
+    muted: $grey-100,
+  ),
+  "jeanette": (
+    bg: $white,
+    name: $grey-500,
+    title: $grey-500,
+    muted: $grey-400,
+  ),
+  "patrick": (
+    bg: $dark-blue,
+    name: $white,
+    title: $grey-200,
+    muted: $grey-100,
+    ring: $purple-500,
+  ),
+  "kira": (
+    bg: $white,
+    name: $grey-500,
+    title: $grey-500,
+    muted: $grey-400,
+  ),
+);
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-200;
+  padding: $space-400;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+.card__author {
+  display: flex;
+  align-items: center;
+  gap: $space-200;
+  line-height: 1.1;
+}
+
+.card__avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.card__role {
+  margin-top: $space-50;
+  font-size: $fs-small;
+}
+
+.card__title {
+  font-size: $fs-title;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@each $name, $theme in $themes {
+  .card--#{$name} {
+    color: map.get($theme, muted);
+    background-color: map.get($theme, bg);
+
+    .card__name {
+      color: map.get($theme, name);
+    }
+
+    .card__title {
+      color: map.get($theme, title);
+    }
+
+    @if map.has-key($theme, ring) {
+      .card__avatar {
+        box-shadow: 0 0 0 2px map.get($theme, ring);
+      }
+    }
+  }
+}
+
+// Hidden on mobile in the design
+.card--daniel {
+  @media (min-width: $bp-tablet) {
+    background-image: url("../images/bg-pattern-quotation.svg");
+    background-repeat: no-repeat;
+    background-position: 23.5rem 0; // 376px
+  }
+}
