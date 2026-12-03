@@ -44,7 +44,7 @@ Colors and fonts come from the style guide; text sizes, spacing and the tablet l
 
 ### Built with
 
-- Semantic HTML5 markup (`main`, `article`, `header`, `blockquote`, a visually hidden `h1` and an `h2` per card)
+- Semantic HTML5 markup (`main`, `article`, `header`, `blockquote`, a visually hidden `h1` and each graduate's name as an `h2`)
 - Sass (modules, a theme map and `@each`)
 - CSS Grid for the layout, Flexbox inside the cards
 - Mobile-first layout with two `em` breakpoints
@@ -80,7 +80,9 @@ npm run build # or: npm run dev, to watch
 
 **The quotation mark moves between sources.** On tablet, Figma's layer data puts it 483px from the card's left edge, while the render shows it at 376px, the same as on desktop. I used 376px for both. It is hidden on mobile.
 
-**Contrast.** The mobile design uses a lighter grey for some "Verified Graduate" labels, which is only 2.34:1 on white. I used the desktop colors at every size (5.17:1 or better). One known trade-off remains: where Daniel's white title crosses the quotation mark, contrast is 3.25:1. I kept that to match the design.
+**Contrast.** The mobile design uses a lighter grey for some "Verified Graduate" labels, which is only 2.34:1 on white. I used the desktop colors at every size (5.17:1 or better). In the design, Daniel's white title also crosses the quotation mark, at 3.25:1. I first kept that, then moved the mark up by 1.2rem so it clears the letters.
+
+**Feedback from the community.** [Esteban Rodriguez](https://www.frontendmentor.io/profile/estebanrodriguez28) suggested moving the mark, and also using the names as headings with both parts of each testimonial inside the `blockquote`. Screen-reader users can now jump from person to person.
 
 I also fixed a typo in the supplied copy ("developent").
 
@@ -98,7 +100,7 @@ I also fixed a typo in the supplied copy ("developent").
 
 I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
-- I directed the work, chose Sass and the deployment approach, and decided to keep the quotation mark as designed. Claude drafted the markup, Sass, workflow and this README, and read the exact values from the Figma file.
+- I directed the work, chose Sass and the deployment approach, and decided to apply the community feedback. Claude drafted the markup, Sass, workflow and this README, and read the exact values from the Figma file.
 - Verification was tool-driven: a width sweep in Chromium and Firefox (including a 20px default font), screenshots compared with the Figma renders, automated hover and keyboard focus checks, and WCAG contrast calculations.
 - The screenshot comparison caught the shadow and quotation mark mismatches.
 
