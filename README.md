@@ -40,7 +40,7 @@ Users should be able to:
 
 ## My process
 
-Colors and fonts come from the style guide; text sizes, spacing and the tablet layout come from the Figma file. The layout was checked at widths from 320px to 1920px in Chromium and Firefox.
+Colors and fonts come from the style guide; text sizes, spacing and the tablet layout come from the Figma file. The layout was checked at widths from 320px to 1920px in Chromium, WebKit and Firefox.
 
 ### Built with
 
@@ -84,6 +84,8 @@ npm run build # or: npm run dev, to watch
 
 **Feedback from the community.** [Esteban Rodriguez](https://www.frontendmentor.io/profile/estebanrodriguez28) suggested moving the mark, and also using the names as headings with both parts of each testimonial inside the `blockquote`. Screen-reader users can now jump from person to person.
 
+**200% text on phones.** With a 32px browser default font, the rem insets doubled and the page scrolled sideways by 81px at 320px. The side insets are now in px, and a cap keeps the card titles narrow enough for the screen. Nothing changes at the normal text size.
+
 I also fixed a typo in the supplied copy ("developent").
 
 ### Continued development
@@ -101,7 +103,7 @@ I also fixed a typo in the supplied copy ("developent").
 I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
 
 - I directed the work, chose Sass and the deployment approach, and decided to apply the community feedback. Claude drafted the markup, Sass, workflow and this README, and read the exact values from the Figma file.
-- Verification was tool-driven: a width sweep in Chromium and Firefox (including a 20px default font), screenshots compared with the Figma renders, automated hover and keyboard focus checks, and WCAG contrast calculations.
+- Verification was tool-driven: a width sweep in Chromium, WebKit and Firefox (including 20px and 32px default fonts), screenshots compared with the Figma renders, automated hover and keyboard focus checks, and WCAG contrast calculations.
 - The screenshot comparison caught the shadow and quotation mark mismatches.
 
 ## Author
