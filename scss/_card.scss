@@ -41,7 +41,8 @@ $themes: (
   display: flex;
   flex-direction: column;
   gap: $space-200;
-  padding: $space-400;
+  padding: $space-400 $card-inset;
+  overflow-wrap: break-word;
   border-radius: $radius;
   box-shadow: $shadow;
 }
@@ -74,7 +75,10 @@ $themes: (
 }
 
 .card__title {
-  font-size: $fs-title;
+  font-size: min(
+    #{$fs-title},
+    10vw
+  ); // the cap only applies to very large text on a phone
   font-weight: 600;
   line-height: 1.2;
 }

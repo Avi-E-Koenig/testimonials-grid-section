@@ -20,6 +20,9 @@ $space-200: 1rem;
 $space-300: 1.5rem;
 $space-400: 2rem;
 
+// px on purpose: side insets must not grow with the text, or 200% text has no room on a phone
+$card-inset: 32px;
+
 $radius: 0.5rem;
 // Figma lists a -47px spread but renders without it; this matches the render
 $shadow: 40px 60px 50px rgba($grey-500, 0.25);
